@@ -1,0 +1,170 @@
+.calculator-display {
+  background-color: var(--display-bg-color);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.display__container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.display__tax-status {
+  font-size: 0.875rem;
+  color: var(--display-text-color);
+  opacity: 0.8;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.display__value {
+  font-family: var(--display-font);
+  font-size: 2.5rem;
+  color: var(--display-text-color);
+  font-weight: 600;
+  text-align: right;
+  word-break: break-all;
+  line-height: 1.2;
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.display__value-text {
+  position: relative;
+}
+
+.display__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 2rem;
+  background-color: var(--display-text-color);
+  animation: blink 1s step-end infinite;
+  margin: 0 2px;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Responsive sizing */
+
+/* Desktop (>1024px) */
+@media (min-width: 1025px) {
+  .calculator-display {
+    padding: 1.75rem;
+    min-height: 110px;
+  }
+
+  .display__value {
+    font-size: 2.75rem;
+    min-height: 3.25rem;
+  }
+
+  .display__cursor {
+    height: 2.25rem;
+  }
+
+  .display__tax-status {
+    font-size: 0.9rem;
+  }
+}
+
+/* Tablet landscape (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .calculator-display {
+    padding: 1.5rem;
+    min-height: 100px;
+  }
+
+  .display__value {
+    font-size: 2.5rem;
+  }
+
+  .display__cursor {
+    height: 2rem;
+  }
+}
+
+/* Tablet portrait (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .calculator-display {
+    padding: 1.25rem;
+    min-height: 90px;
+  }
+
+  .display__value {
+    font-size: 2.25rem;
+  }
+
+  .display__cursor {
+    height: 1.75rem;
+  }
+
+  .display__tax-status {
+    font-size: 0.8rem;
+  }
+}
+
+/* Mobile (max 480px) */
+@media (max-width: 480px) {
+  .calculator-display {
+    padding: 1rem;
+    min-height: 80px;
+  }
+
+  .display__value {
+    font-size: 2rem;
+    min-height: 2.5rem;
+  }
+
+  .display__cursor {
+    height: 1.5rem;
+  }
+
+  .display__tax-status {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+  }
+}
+
+/* Extra small devices (max 360px) */
+@media (max-width: 360px) {
+  .calculator-display {
+    padding: 0.875rem;
+    min-height: 70px;
+    border-radius: 8px;
+  }
+
+  .display__value {
+    font-size: 1.75rem;
+    min-height: 2.25rem;
+  }
+
+  .display__cursor {
+    height: 1.25rem;
+  }
+
+  .display__tax-status {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.4rem;
+  }
+}

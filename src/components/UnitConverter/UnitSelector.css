@@ -1,0 +1,115 @@
+.unit-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.unit-selector-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+}
+
+.unit-selector-dropdown {
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.unit-selector-dropdown:hover {
+  border-color: #999;
+}
+
+.unit-selector-dropdown:focus-visible {
+  outline: 3px solid #4a9eff;
+  outline-offset: 2px;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* Responsive design */
+
+/* Desktop (>1024px) */
+@media (min-width: 1025px) {
+  .unit-selector {
+    gap: 10px;
+  }
+
+  .unit-selector-label {
+    font-size: 16px;
+  }
+
+  .unit-selector-dropdown {
+    padding: 12px 14px;
+    font-size: 18px;
+  }
+}
+
+/* Tablet landscape (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .unit-selector {
+    gap: 9px;
+  }
+
+  .unit-selector-label {
+    font-size: 15px;
+  }
+
+  .unit-selector-dropdown {
+    padding: 11px 13px;
+    font-size: 17px;
+  }
+}
+
+/* Tablet portrait (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .unit-selector {
+    gap: 8px;
+  }
+
+  .unit-selector-label {
+    font-size: 14px;
+  }
+
+  .unit-selector-dropdown {
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+}
+
+/* Mobile (max 480px) */
+@media (max-width: 480px) {
+  .unit-selector {
+    gap: 6px;
+  }
+
+  .unit-selector-label {
+    font-size: 13px;
+  }
+
+  .unit-selector-dropdown {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+}
+
+/* Extra small devices (max 360px) */
+@media (max-width: 360px) {
+  .unit-selector {
+    gap: 5px;
+  }
+
+  .unit-selector-label {
+    font-size: 12px;
+  }
+
+  .unit-selector-dropdown {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+}

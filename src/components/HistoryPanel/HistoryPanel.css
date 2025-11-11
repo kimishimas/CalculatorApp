@@ -1,0 +1,361 @@
+.history-panel-modal {
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+}
+
+.history-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 300px;
+  max-height: 60vh;
+}
+
+/* Header */
+.history-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--history-border, #ccc);
+  margin-bottom: 16px;
+}
+
+.history-count {
+  font-size: 14px;
+  color: var(--history-text, #333);
+  opacity: 0.7;
+}
+
+.history-clear-all-button {
+  padding: 6px 12px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.history-clear-all-button:hover {
+  background-color: #c82333;
+}
+
+.history-clear-all-button:active {
+  background-color: #bd2130;
+}
+
+/* Entries container */
+.history-entries {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Custom scrollbar */
+.history-entries::-webkit-scrollbar {
+  width: 8px;
+}
+
+.history-entries::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+.history-entries::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.history-entries::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Empty state */
+.history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--history-text, #666);
+  opacity: 0.6;
+}
+
+.history-empty p {
+  margin: 8px 0;
+}
+
+.history-empty-hint {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* History entry */
+.history-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  margin-bottom: 8px;
+  background-color: rgba(0, 0, 0, 0.02);
+  border: 1px solid var(--history-border, #e0e0e0);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.history-entry:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: var(--history-hover, #007bff);
+  transform: translateX(2px);
+}
+
+.history-entry:active {
+  transform: translateX(4px);
+}
+
+.history-entry:focus-visible {
+  outline: 3px solid #4a9eff;
+  outline-offset: 2px;
+}
+
+.history-clear-all-button:focus-visible,
+.history-entry-delete:focus-visible {
+  outline: 3px solid #4a9eff;
+  outline-offset: 2px;
+}
+
+.history-entry-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.history-entry-type {
+  padding: 2px 8px;
+  background-color: var(--history-hover, #007bff);
+  color: white;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.history-entry-timestamp {
+  color: var(--history-text, #666);
+}
+
+.history-entry-expression {
+  font-size: 14px;
+  color: var(--history-text, #333);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-entry-result {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--history-text, #000);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Delete button */
+.history-entry-delete {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin-left: 12px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.history-entry-delete:hover {
+  background-color: rgba(220, 53, 69, 0.1);
+  border-color: #dc3545;
+}
+
+.history-entry-delete:active {
+  background-color: rgba(220, 53, 69, 0.2);
+}
+
+/* Responsive design */
+
+/* Desktop (>1024px) - Side panel */
+@media (min-width: 1025px) {
+  .history-panel-modal {
+    max-width: 450px;
+    width: 450px;
+  }
+
+  .history-panel {
+    max-height: calc(100vh - 200px);
+  }
+
+  .history-entry {
+    padding: 14px;
+  }
+
+  .history-entry-expression {
+    font-size: 15px;
+  }
+
+  .history-entry-result {
+    font-size: 17px;
+  }
+
+  .history-entry-delete {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Tablet landscape (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .history-panel-modal {
+    width: 85%;
+    max-height: 80vh;
+  }
+
+  .history-panel {
+    max-height: 65vh;
+  }
+
+  .history-entry {
+    padding: 12px;
+  }
+
+  .history-entry-expression {
+    font-size: 14px;
+  }
+
+  .history-entry-result {
+    font-size: 16px;
+  }
+}
+
+/* Tablet portrait (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .history-panel-modal {
+    width: 90%;
+    max-height: 85vh;
+  }
+
+  .history-panel {
+    max-height: 70vh;
+  }
+
+  .history-entry {
+    padding: 11px;
+  }
+
+  .history-entry-expression {
+    font-size: 13.5px;
+  }
+
+  .history-entry-result {
+    font-size: 15.5px;
+  }
+}
+
+/* Mobile (max 480px) */
+@media (max-width: 480px) {
+  .history-panel-modal {
+    width: 100%;
+    max-height: 90vh;
+  }
+
+  .history-panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .history-clear-all-button {
+    width: 100%;
+  }
+
+  .history-entry {
+    padding: 8px;
+  }
+
+  .history-entry-expression {
+    font-size: 13px;
+  }
+
+  .history-entry-result {
+    font-size: 15px;
+  }
+
+  .history-entry-delete {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+}
+
+/* Extra small devices (max 360px) */
+@media (max-width: 360px) {
+  .history-panel-header {
+    padding: 10px 0;
+  }
+
+  .history-count {
+    font-size: 13px;
+  }
+
+  .history-clear-all-button {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .history-entry {
+    padding: 6px;
+    margin-bottom: 6px;
+  }
+
+  .history-entry-type {
+    font-size: 10px;
+    padding: 1px 6px;
+  }
+
+  .history-entry-timestamp {
+    font-size: 11px;
+  }
+
+  .history-entry-expression {
+    font-size: 12px;
+  }
+
+  .history-entry-result {
+    font-size: 14px;
+  }
+
+  .history-entry-delete {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+    margin-left: 8px;
+  }
+}

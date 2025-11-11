@@ -1,0 +1,100 @@
+import React, { useState, useEffect } from 'react';
+import { Modal } from '../common/Modal';
+import { TaxRateSettings } from './TaxRateSettings';
+import { ThemeSettings } from './ThemeSettings';
+import { TaxRate, defaultTaxRates } from '../../types';
+import { useTheme } from '../../contexts/ThemeContext';
+import { getItem, setItem, STORAGE_KEYS } from '../../utils/storage';
+import './Settings.css';
+
+export interface SettingsProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+type TabType = 'tax' | 'theme';
+
+export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
+  const { theme } = useTheme();
+  const [activeTab, setActiveTab] = useState<TabType>('tax');
+  const [taxRates, setTaxRates] = useState<TaxRate[]>(() => {
+    const saved = getItem<TaxRate[]>(STORAGE_KEYS.TAX_RATES);
+    return saved && saved.length > 0 ? saved : defaultTaxRates;
+  });
+
+  // Save tax rates to LocalStorage whenever they change
+  useEffect(() => {
+    if (taxRates.length > 0) {
+      setItem(STORAGE_KEYS.TAX_RATES, taxRates);
+    }
+  }, [taxRates]);
+
+  // Handle adding a new tax rate
+  const handleAddRate = (rate: TaxRate) => {
+    setTaxRates((prev) => [...prev, rate]);
+  };
+
+  // Handle editing an existing tax rate
+  const handleEditRate = (id: string, updatedRate: TaxRate) => {
+    setTaxRates((prev) =>
+      prev.map((rate) => (rate.id === id ? updatedRate : rate))
+    );
+  };
+
+  // Handle deleting a tax rate
+  const handleDeleteRate = (id: string) => {
+    if (taxRates.length > 1) {
+      setTaxRates((prev) => prev.filter((rate) => rate.id !== id));
+    }
+  };
+
+  return (
+    <Modal isOpen={isOpen} onClose={onClose} title="設定" className="settings-modal">
+      <div 
+        className="settings-container"
+        style={{
+          '--text-color': theme.colors.buttonText,
+          '--bg-color': theme.colors.background,
+          '--border-color': theme.colors.secondary,
+          '--primary-color': theme.colors.primary,
+          '--button-bg': theme.colors.buttonBackground,
+        } as React.CSSProperties}
+      >
+        {/* Tab navigation */}
+        <div className="settings-tabs">
+          <button
+            className={`settings-tab ${activeTab === 'tax' ? 'active' : ''}`}
+            onClick={() => setActiveTab('tax')}
+            aria-label="税率設定タブ"
+            aria-selected={activeTab === 'tax'}
+            role="tab"
+          >
+            税率設定
+          </button>
+          <button
+            className={`settings-tab ${activeTab === 'theme' ? 'active' : ''}`}
+            onClick={() => setActiveTab('theme')}
+            aria-label="テーマ設定タブ"
+            aria-selected={activeTab === 'theme'}
+            role="tab"
+          >
+            テーマ
+          </button>
+        </div>
+
+        {/* Tab content */}
+        <div className="settings-content" role="tabpanel">
+          {activeTab === 'tax' && (
+            <TaxRateSettings
+              taxRates={taxRates}
+              onAddRate={handleAddRate}
+              onEditRate={handleEditRate}
+              onDeleteRate={handleDeleteRate}
+            />
+          )}
+          {activeTab === 'theme' && <ThemeSettings />}
+        </div>
+      </div>
+    </Modal>
+  );
+};

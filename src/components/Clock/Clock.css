@@ -1,0 +1,112 @@
+.clock-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  border-radius: 12px;
+  min-height: 300px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.clock-time {
+  font-size: 4rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.clock-date {
+  font-size: 1.5rem;
+  font-weight: 500;
+  opacity: 0.9;
+  transition: all 0.3s ease;
+}
+
+/* Responsive design */
+
+/* Desktop (>1024px) */
+@media (min-width: 1025px) {
+  .clock-container {
+    padding: 4rem;
+    min-height: 350px;
+  }
+
+  .clock-time {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .clock-date {
+    font-size: 1.75rem;
+  }
+}
+
+/* Tablet landscape (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .clock-container {
+    padding: 3rem;
+    min-height: 300px;
+  }
+
+  .clock-time {
+    font-size: 4rem;
+  }
+
+  .clock-date {
+    font-size: 1.5rem;
+  }
+}
+
+/* Tablet portrait (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .clock-container {
+    padding: 2.5rem;
+    min-height: 275px;
+  }
+
+  .clock-time {
+    font-size: 3.5rem;
+  }
+
+  .clock-date {
+    font-size: 1.35rem;
+  }
+}
+
+/* Mobile (max 480px) */
+@media (max-width: 480px) {
+  .clock-container {
+    padding: 1.5rem;
+    min-height: 200px;
+  }
+
+  .clock-time {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .clock-date {
+    font-size: 1rem;
+  }
+}
+
+/* Extra small devices (max 360px) */
+@media (max-width: 360px) {
+  .clock-container {
+    padding: 1rem;
+    min-height: 180px;
+  }
+
+  .clock-time {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .clock-date {
+    font-size: 0.875rem;
+  }
+}

@@ -1,0 +1,281 @@
+.tax-rate-settings {
+  padding: 1rem;
+  color: var(--text-color);
+}
+
+.tax-rate-settings-title {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.5rem;
+  color: var(--text-color);
+}
+
+.tax-rate-list {
+  margin-bottom: 2rem;
+}
+
+.tax-rate-list h4,
+.tax-rate-add h4 {
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  color: var(--text-color);
+}
+
+.tax-rate-item {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.tax-rate-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tax-rate-info {
+  flex: 1;
+  font-size: 1rem;
+}
+
+.tax-rate-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tax-rate-edit {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tax-rate-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tax-rate-input {
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background: var(--bg-color);
+  color: var(--text-color);
+  flex: 1;
+  min-width: 120px;
+}
+
+.tax-rate-input:focus-visible {
+  outline: 3px solid #4a9eff;
+  outline-offset: 2px;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.tax-rate-button:focus-visible {
+  outline: 3px solid #4a9eff;
+  outline-offset: 2px;
+}
+
+.tax-rate-button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--button-bg);
+  color: var(--text-color);
+}
+
+.tax-rate-button:hover:not(:disabled) {
+  box-shadow: var(--button-hover);
+  transform: translateY(-1px);
+}
+
+.tax-rate-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.tax-rate-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.edit-button {
+  background: #3498db;
+  color: white;
+}
+
+.delete-button {
+  background: #e74c3c;
+  color: white;
+}
+
+.save-button {
+  background: #2ecc71;
+  color: white;
+}
+
+.cancel-button {
+  background: #95a5a6;
+  color: white;
+}
+
+.add-button {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* Responsive design */
+
+/* Desktop (>1024px) */
+@media (min-width: 1025px) {
+  .tax-rate-settings {
+    padding: 1.25rem;
+  }
+
+  .tax-rate-settings-title {
+    font-size: 1.625rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .tax-rate-list h4,
+  .tax-rate-add h4 {
+    font-size: 1.2rem;
+  }
+
+  .tax-rate-item {
+    padding: 1rem;
+  }
+
+  .tax-rate-info {
+    font-size: 1.05rem;
+  }
+
+  .tax-rate-input {
+    padding: 0.625rem;
+    font-size: 0.95rem;
+  }
+
+  .tax-rate-button {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Tablet landscape (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .tax-rate-settings {
+    padding: 1.125rem;
+  }
+
+  .tax-rate-settings-title {
+    font-size: 1.5rem;
+  }
+
+  .tax-rate-item {
+    padding: 0.875rem;
+  }
+}
+
+/* Tablet portrait and mobile (max 768px) */
+@media (max-width: 768px) {
+  .tax-rate-display {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tax-rate-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .tax-rate-edit,
+  .tax-rate-form {
+    flex-direction: column;
+  }
+
+  .tax-rate-input {
+    width: 100%;
+  }
+}
+
+/* Mobile (max 480px) */
+@media (max-width: 480px) {
+  .tax-rate-settings {
+    padding: 0.75rem;
+  }
+
+  .tax-rate-settings-title {
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .tax-rate-list h4,
+  .tax-rate-add h4 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .tax-rate-item {
+    padding: 0.625rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .tax-rate-info {
+    font-size: 0.9rem;
+  }
+
+  .tax-rate-input {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .tax-rate-button {
+    padding: 0.5rem 0.875rem;
+    font-size: 0.85rem;
+  }
+
+  .tax-rate-actions {
+    gap: 0.375rem;
+  }
+}
+
+/* Extra small devices (max 360px) */
+@media (max-width: 360px) {
+  .tax-rate-settings {
+    padding: 0.5rem;
+  }
+
+  .tax-rate-settings-title {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+  }
+
+  .tax-rate-list h4,
+  .tax-rate-add h4 {
+    font-size: 0.95rem;
+  }
+
+  .tax-rate-item {
+    padding: 0.5rem;
+  }
+
+  .tax-rate-info {
+    font-size: 0.85rem;
+  }
+
+  .tax-rate-input {
+    padding: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .tax-rate-button {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+}

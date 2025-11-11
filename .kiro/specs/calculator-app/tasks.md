@@ -1,139 +1,180 @@
 # 実装タスクリスト
 
-- [ ] 1. プロジェクトのセットアップと基本構造の構築
-  - Vite + React + TypeScriptでプロジェクトを初期化
+- [x] 1. プロジェクトのセットアップと基本構造の構築
+
+  - Vite + React + TypeScript でプロジェクトを初期化
   - 必要な依存関係をインストール
   - ディレクトリ構造を作成（components、contexts、hooks、utils、types、themes）
-  - 基本的なApp.tsxとindex.htmlを作成
+  - 基本的な App.tsx と index.html を作成
   - _要件: 8.1_
 
-- [ ] 2. 型定義とデータモデルの実装
-  - types/index.tsに全ての型定義を作成（Theme、TaxRate、HistoryEntry、CalculatorState、UnitDefinition等）
+- [x] 2. 型定義とデータモデルの実装
+
+  - types/index.ts に全ての型定義を作成（Theme、TaxRate、HistoryEntry、CalculatorState、UnitDefinition 等）
   - 単位変換の定義（lengthUnits、weightUnits）を実装
   - エラータイプの定義を実装
   - _要件: 5.2, 5.3_
 
-- [ ] 3. LocalStorageユーティリティの実装
-  - utils/storage.tsを作成
-  - LocalStorageへの読み書き関数を実装（getItem、setItem、removeItem）
+- [x] 3. LocalStorage ユーティリティの実装
+
+  - utils/storage.ts を作成
+  - LocalStorage への読み書き関数を実装（getItem、setItem、removeItem）
   - ストレージキーの定数を定義
   - エラーハンドリングを実装
   - _要件: 3.5, 6.7_
 
-- [ ] 4. テーマシステムの実装
-  - [ ] 4.1 テーマ定義ファイルの作成
-    - themes/digital.ts、normal.ts、halloween.tsを作成
+- [x] 4. テーマシステムの実装
+
+  - [x] 4.1 テーマ定義ファイルの作成
+
+    - themes/digital.ts、normal.ts、halloween.ts を作成
     - 各テーマの色、フォント、エフェクトを定義
     - _要件: 3.2, 3.3, 3.4_
-  - [ ] 4.2 ThemeContextの実装
-    - contexts/ThemeContext.tsxを作成
-    - テーマの状態管理とLocalStorageへの永続化を実装
-    - useThemeカスタムフックを実装
+
+  - [x] 4.2 ThemeContext の実装
+
+    - contexts/ThemeContext.tsx を作成
+    - テーマの状態管理と LocalStorage への永続化を実装
+    - useTheme カスタムフックを実装
     - _要件: 3.5, 3.6_
 
-- [ ] 5. 計算ロジックの実装
-  - [ ] 5.1 基本計算ユーティリティの作成
-    - utils/calculator.tsを作成
+- [x] 5. 計算ロジックの実装
+
+  - [x] 5.1 基本計算ユーティリティの作成
+
+    - utils/calculator.ts を作成
     - 四則演算関数を実装
     - エラーハンドリング（ゼロ除算、オーバーフロー）を実装
     - _要件: 1.2, 1.3, 1.6_
-  - [ ] 5.2 税計算ユーティリティの作成
-    - utils/taxCalculator.tsを作成
+
+  - [x] 5.2 税計算ユーティリティの作成
+
+    - utils/taxCalculator.ts を作成
     - 税込み計算関数を実装
     - 税抜き計算関数を実装
     - _要件: 2.2, 2.3_
-  - [ ] 5.3 単位変換ユーティリティの作成
-    - utils/unitConverter.tsを作成
-    - 単位変換関数を実装（toBase、fromBase使用）
+
+  - [x] 5.3 単位変換ユーティリティの作成
+
+    - utils/unitConverter.ts を作成
+    - 単位変換関数を実装（toBase、fromBase 使用）
     - 変換式生成関数を実装
     - _要件: 5.4, 5.5, 5.6_
 
-- [ ] 6. CalculatorContextと状態管理の実装
-  - contexts/CalculatorContext.tsxを作成
-  - useReducerで計算状態を管理
+- [x] 6. CalculatorContext と状態管理の実装
+
+  - contexts/CalculatorContext.tsx を作成
+  - useReducer で計算状態を管理
   - 数字入力、演算子、計算実行、クリア、バックスペースのアクションを実装
   - カーソル位置管理と挿入機能を実装
   - 税計算の適用/解除機能を実装
   - _要件: 1.1, 1.2, 1.3, 1.4, 1.5, 2.2, 2.3, 7.1, 7.3, 7.4_
 
-- [ ] 7. HistoryContextの実装
-  - contexts/HistoryContext.tsxを作成
+- [x] 7. HistoryContext の実装
+
+  - contexts/HistoryContext.tsx を作成
   - 履歴の追加、取得、削除機能を実装
-  - LocalStorageへの永続化を実装
-  - 最大20件の制限を実装
+  - LocalStorage への永続化を実装
+  - 最大 20 件の制限を実装
   - _要件: 6.1, 6.3, 6.5, 6.6, 6.7_
 
-- [ ] 8. 共通UIコンポーネントの実装
-  - [ ] 8.1 Buttonコンポーネントの作成
-    - components/common/Button.tsxを作成
+-
+
+- [x] 8. 共通 UI コンポーネントの実装
+
+  - [x] 8.1 Button コンポーネントの作成
+
+    - components/common/Button.tsx を作成
     - ボタンのバリエーション（数字、演算子、機能）を実装
     - ホバー/アクティブ状態のスタイリングを実装
     - _要件: 8.2_
-  - [ ] 8.2 Modalコンポーネントの作成
-    - components/common/Modal.tsxを作成
+
+  - [x] 8.2 Modal コンポーネントの作成
+
+    - components/common/Modal.tsx を作成
     - オーバーレイとモーダルコンテナを実装
-    - 閉じるボタンとESCキーでの閉じる機能を実装
+    - 閉じるボタンと ESC キーでの閉じる機能を実装
     - _要件: 8.6_
 
-- [ ] 9. 電卓コンポーネントの実装
-  - [ ] 9.1 Displayコンポーネントの作成
-    - components/Calculator/Display.tsxを作成
+- [x] 9. 電卓コンポーネントの実装
+
+  - [x] 9.1 Display コンポーネントの作成
+
+    - components/Calculator/Display.tsx を作成
     - 数値表示とフォーマット機能を実装
     - カーソル表示機能を実装
     - 税込み/税抜き状態の表示を実装
     - テーマに応じたスタイリングを適用
     - _要件: 1.1, 2.6, 7.3, 8.3_
-  - [ ] 9.2 Keypadコンポーネントの作成
-    - components/Calculator/Keypad.tsxを作成
+
+  - [x] 9.2 Keypad コンポーネントの作成
+
+    - components/Calculator/Keypad.tsx を作成
     - 数字ボタン（0-9）を実装
     - 演算子ボタン（+、-、×、÷）を実装
     - 小数点、イコール、クリアボタンを実装
     - バックスペースボタンを実装
     - _要件: 1.1, 1.2, 1.3, 1.4, 1.5, 7.1_
-  - [ ] 9.3 TaxButtonsコンポーネントの作成
-    - components/Calculator/TaxButtons.tsxを作成
+
+  - [x] 9.3 TaxButtons コンポーネントの作成
+
+    - components/Calculator/TaxButtons.tsx を作成
     - 税率ボタンを動的に生成
     - 税率％をボタンに表示
     - 税込み/税抜きトグル機能を実装
     - _要件: 2.1, 2.2, 2.3, 2.4_
-  - [ ] 9.4 Calculatorコンポーネントの統合
-    - components/Calculator/Calculator.tsxを作成
-    - Display、Keypad、TaxButtonsを統合
+
+  - [x] 9.4 Calculator コンポーネントの統合
+
+    - components/Calculator/Calculator.tsx を作成
+    - Display、Keypad、TaxButtons を統合
     - キーボードイベントリスナーを実装
     - _要件: 1.1-1.6, 2.1-2.6, 7.1-7.6, 8.4_
 
-- [ ] 10. 時計コンポーネントの実装
-  - components/Clock/Clock.tsxを作成
+- [x] 10. 時計コンポーネントの実装
+
+  - components/Clock/Clock.tsx を作成
   - 現在時刻の取得と表示を実装
-  - 1秒ごとの更新（setIntervalまたはrequestAnimationFrame）を実装
+  - 1 秒ごとの更新（setInterval または requestAnimationFrame）を実装
   - 日付表示を実装
   - テーマに応じたスタイリングを適用
   - _要件: 4.2, 4.3, 4.4, 4.6_
 
+- [x] 11. 単位変換コンポーネントの実装
+
 - [ ] 11. 単位変換コンポーネントの実装
-  - [ ] 11.1 CategorySelectorの作成
-    - components/UnitConverter/CategorySelector.tsxを作成
-    - 長さ/重さのカテゴリ選択UIを実装
+
+  - [x] 11.1 CategorySelector の作成
+
+    - components/UnitConverter/CategorySelector.tsx を作成
+    - 長さ/重さのカテゴリ選択 UI を実装
     - _要件: 5.1_
-  - [ ] 11.2 UnitSelectorの作成
-    - components/UnitConverter/UnitSelector.tsxを作成
+
+  - [x] 11.2 UnitSelector の作成
+
+    - components/UnitConverter/UnitSelector.tsx を作成
     - ドロップダウンで単位選択を実装
     - カテゴリに応じた単位リストを表示
     - _要件: 5.2, 5.3_
-  - [ ] 11.3 ConversionDisplayの作成
-    - components/UnitConverter/ConversionDisplay.tsxを作成
+
+  - [x] 11.3 ConversionDisplay の作成
+
+    - components/UnitConverter/ConversionDisplay.tsx を作成
     - 入力値と変換結果を表示
     - 変換式を表示
     - _要件: 5.4, 5.6_
-  - [ ] 11.4 UnitConverterコンポーネントの統合
-    - components/UnitConverter/UnitConverter.tsxを作成
+
+  - [x] 11.4 UnitConverter コンポーネントの統合
+
+    - components/UnitConverter/UnitConverter.tsx を作成
     - 各子コンポーネントを統合
-    - useUnitConverterフックを実装
+    - useUnitConverter フックを実装
     - 自動再計算機能を実装
     - _要件: 5.1-5.6_
 
-- [ ] 12. 履歴パネルコンポーネントの実装
-  - components/HistoryPanel/HistoryPanel.tsxを作成
+- [x] 12. 履歴パネルコンポーネントの実装
+
+  - components/HistoryPanel/HistoryPanel.tsx を作成
   - 履歴エントリーのリスト表示を実装
   - 各エントリーに計算式、結果、タイムスタンプを表示
   - エントリークリックで電卓に読み込む機能を実装
@@ -141,56 +182,68 @@
   - 全削除ボタンを実装
   - _要件: 6.2, 6.3, 6.4, 6.5_
 
-- [ ] 13. 設定画面コンポーネントの実装
-  - [ ] 13.1 TaxRateSettingsの作成
-    - components/Settings/TaxRateSettings.tsxを作成
+- [x] 13. 設定画面コンポーネントの実装
+
+  - [x] 13.1 TaxRateSettings の作成
+
+    - components/Settings/TaxRateSettings.tsx を作成
     - 現在の税率リスト表示を実装
     - 税率追加フォーム（ラベルと税率％入力）を実装
     - 税率編集機能を実装
-    - 税率削除機能（最低1つは残す）を実装
-    - LocalStorageへの保存を実装
+    - 税率削除機能（最低 1 つは残す）を実装
+    - LocalStorage への保存を実装
     - _要件: 2.1, 2.5_
-  - [ ] 13.2 ThemeSettingsの作成
-    - components/Settings/ThemeSettings.tsxを作成
-    - テーマ選択UIを実装（プレビュー付き）
+
+  - [x] 13.2 ThemeSettings の作成
+
+    - components/Settings/ThemeSettings.tsx を作成
+    - テーマ選択 UI を実装（プレビュー付き）
     - テーマ変更機能を実装
     - _要件: 3.1, 3.5_
-  - [ ] 13.3 Settingsコンポーネントの統合
-    - components/Settings/Settings.tsxを作成
-    - タブUIでTaxRateSettingsとThemeSettingsを切り替え
+
+  - [x] 13.3 Settings コンポーネントの統合
+
+    - components/Settings/Settings.tsx を作成
+    - タブ UI で TaxRateSettings と ThemeSettings を切り替え
     - モーダル/パネルとして表示
     - _要件: 8.6_
 
-- [ ] 14. Appコンポーネントの実装とモード切り替え
-  - App.tsxを実装
-  - 各Contextプロバイダーでラップ
+- [x] 14. App コンポーネントの実装とモード切り替え
+
+  - App.tsx を実装
+  - 各 Context プロバイダーでラップ
   - ヘッダーにモード切り替えボタン、設定ボタン、履歴ボタンを配置
   - モード状態管理（電卓/時計/単位変換）を実装
   - 現在のモードに応じたコンポーネントを表示
   - 設定パネルと履歴パネルの開閉を管理
   - _要件: 4.1, 4.5, 8.6_
 
-- [ ] 15. キーボードショートカットの実装
+- [x] 15. キーボードショートカットの実装
+
   - グローバルキーボードイベントリスナーを実装
   - 数字キー、演算子キー、Enter、Escape、Backspace、矢印キーのハンドリングを実装
-  - Tabキーでのモード切り替えを実装
+  - Tab キーでのモード切り替えを実装
   - _要件: 7.2, 7.5, 7.6, 8.4_
 
-- [ ] 16. レスポンシブデザインの実装
-  - CSSメディアクエリを実装
+- [x] 16. レスポンシブデザインの実装
+
+  - CSS メディアクエリを実装
   - デスクトップレイアウト（サイドパネル）を実装
   - タブレット/モバイルレイアウト（モーダル）を実装
   - ボタンサイズの最適化を実装
   - _要件: 8.5_
 
-- [ ] 17. アクセシビリティの実装
-  - すべてのボタンにaria-labelを追加
+- [x] 17. アクセシビリティの実装
+
+  - すべてのボタンに aria-label を追加
   - キーボードナビゲーションのフォーカス管理を実装
-  - スクリーンリーダー対応のARIA属性を追加
+  - スクリーンリーダー対応の ARIA 属性を追加
   - 十分なコントラスト比を確保
   - _要件: 8.1, 8.2_
 
-- [ ] 18. 最終統合とポリッシュ
+- [x] 18. 最終統合とポリッシュ
+
+
   - すべてのコンポーネントを統合
   - エラーハンドリングの最終確認
   - パフォーマンス最適化（React.memo、useCallback、useMemo）

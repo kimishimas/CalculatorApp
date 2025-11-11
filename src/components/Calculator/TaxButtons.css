@@ -1,0 +1,99 @@
+.tax-buttons {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.tax-buttons__container {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tax-buttons__button {
+  flex: 1;
+  min-width: 100px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.tax-buttons__button--active {
+  background-color: rgba(76, 175, 80, 0.2) !important;
+  border: 2px solid rgba(76, 175, 80, 0.6);
+  font-weight: 700;
+}
+
+.tax-buttons__button--active:hover {
+  background-color: rgba(76, 175, 80, 0.3) !important;
+}
+
+/* Responsive adjustments */
+
+/* Desktop (>1024px) */
+@media (min-width: 1025px) {
+  .tax-buttons {
+    margin-top: 1.125rem;
+  }
+
+  .tax-buttons__container {
+    gap: 0.875rem;
+  }
+
+  .tax-buttons__button {
+    min-width: 110px;
+  }
+}
+
+/* Tablet landscape (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .tax-buttons__container {
+    gap: 0.75rem;
+  }
+
+  .tax-buttons__button {
+    min-width: 100px;
+  }
+}
+
+/* Tablet portrait (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .tax-buttons__container {
+    gap: 0.625rem;
+  }
+
+  .tax-buttons__button {
+    min-width: 90px;
+  }
+}
+
+/* Mobile (max 480px) */
+@media (max-width: 480px) {
+  .tax-buttons {
+    margin-top: 0.75rem;
+  }
+
+  .tax-buttons__container {
+    gap: 0.5rem;
+  }
+
+  .tax-buttons__button {
+    min-width: 80px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Extra small devices (max 360px) */
+@media (max-width: 360px) {
+  .tax-buttons {
+    margin-top: 0.625rem;
+  }
+
+  .tax-buttons__container {
+    gap: 0.375rem;
+    flex-direction: column;
+  }
+
+  .tax-buttons__button {
+    min-width: 100%;
+    font-size: 0.85rem;
+  }
+}
