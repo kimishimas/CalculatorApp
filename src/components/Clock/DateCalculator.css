@@ -1,0 +1,216 @@
+.date-calculator {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 2px solid;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.date-calculator__title {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Mode Selector */
+.date-calculator__mode-selector {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.mode-button {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.mode-button:active {
+  transform: translateY(0);
+}
+
+/* Unit Selector */
+.date-calculator__unit-selector {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.unit-button {
+  flex: 1;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.unit-button:hover {
+  opacity: 0.9;
+}
+
+/* Inputs */
+.date-calculator__inputs {
+  margin-bottom: 1.5rem;
+}
+
+.operation-selector {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  justify-content: center;
+}
+
+.op-button {
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.op-button:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.op-button:active {
+  transform: scale(0.95);
+}
+
+.input-group {
+  margin-bottom: 1rem;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.date-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: currentColor;
+}
+
+.date-input::placeholder {
+  opacity: 0.5;
+}
+
+/* Actions */
+.date-calculator__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.action-button {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.action-button:active {
+  transform: translateY(0);
+}
+
+.calculate-button {
+  font-weight: 600;
+}
+
+/* Result */
+.date-calculator__result {
+  padding: 1.5rem;
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.result-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.result-description {
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+/* Error */
+.date-calculator__error {
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: rgba(255, 107, 107, 0.2);
+  color: #ff6b6b;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .date-calculator {
+    padding: 1rem;
+  }
+
+  .date-calculator__title {
+    font-size: 1.25rem;
+  }
+
+  .mode-button,
+  .unit-button,
+  .action-button {
+    font-size: 0.85rem;
+    padding: 0.6rem;
+  }
+
+  .op-button {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+
+  .result-value {
+    font-size: 1.5rem;
+  }
+}

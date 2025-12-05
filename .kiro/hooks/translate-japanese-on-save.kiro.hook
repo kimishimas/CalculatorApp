@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Translate Japanese to English",
+  "description": "When a file is saved, detect any Japanese text and translate it to English to maintain consistency with the project's English-first language policy",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A file has been edited and saved. Please review the file for any Japanese text (including comments, strings, documentation, or any other content). If you find Japanese text, translate it to English while preserving the original meaning and context. Make the necessary changes to replace Japanese text with English translations. Ensure that:\n1. Code comments are translated to English\n2. User-facing strings and messages are translated to English\n3. Documentation and markdown files are translated to English\n4. Variable names remain unchanged unless they contain Japanese characters\n5. The translation maintains technical accuracy and clarity\n\nIf no Japanese text is found, no action is needed."
+  }
+}
