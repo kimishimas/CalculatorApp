@@ -28,12 +28,12 @@ export const TaxRateSettings: React.FC<TaxRateSettingsProps> = ({
     const rateValue = parseFloat(newRate);
     
     if (!newLabel.trim()) {
-      alert('ラベルを入力してください');
+      alert('Please enter a label');
       return;
     }
     
     if (isNaN(rateValue) || rateValue < 0 || rateValue > 100) {
-      alert('有効な税率（0-100）を入力してください');
+      alert('Please enter a valid tax rate (0-100)');
       return;
     }
 
@@ -60,12 +60,12 @@ export const TaxRateSettings: React.FC<TaxRateSettingsProps> = ({
     const rateValue = parseFloat(editRate);
     
     if (!editLabel.trim()) {
-      alert('ラベルを入力してください');
+      alert('Please enter a label');
       return;
     }
     
     if (isNaN(rateValue) || rateValue < 0 || rateValue > 100) {
-      alert('有効な税率（0-100）を入力してください');
+      alert('Please enter a valid tax rate (0-100)');
       return;
     }
 
@@ -89,11 +89,11 @@ export const TaxRateSettings: React.FC<TaxRateSettingsProps> = ({
   // Handle delete with minimum check
   const handleDelete = (id: string) => {
     if (taxRates.length <= 1) {
-      alert('最低1つの税率が必要です');
+      alert('At least one tax rate is required');
       return;
     }
 
-    if (confirm('この税率を削除しますか？')) {
+    if (confirm('Delete this tax rate?')) {
       onDeleteRate(id);
     }
   };
@@ -110,11 +110,11 @@ export const TaxRateSettings: React.FC<TaxRateSettingsProps> = ({
         '--primary-color': theme.colors.primary,
       } as React.CSSProperties}
     >
-      <h3 className="tax-rate-settings-title">税率設定</h3>
+      <h3 className="tax-rate-settings-title">Tax Rate Settings</h3>
 
       {/* Current tax rates list */}
       <div className="tax-rate-list">
-        <h4>現在の税率</h4>
+        <h4>Current Tax Rates</h4>
         {taxRates.map((taxRate) => (
           <div key={taxRate.id} className="tax-rate-item">
             {editingId === taxRate.id ? (
@@ -124,34 +124,34 @@ export const TaxRateSettings: React.FC<TaxRateSettingsProps> = ({
                   type="text"
                   value={editLabel}
                   onChange={(e) => setEditLabel(e.target.value)}
-                  placeholder="ラベル"
+                  placeholder="Label"
                   className="tax-rate-input"
-                  aria-label="税率ラベル"
+                  aria-label="Tax rate label"
                 />
                 <input
                   type="number"
                   value={editRate}
                   onChange={(e) => setEditRate(e.target.value)}
-                  placeholder="税率 %"
+                  placeholder="Tax rate %"
                   min="0"
                   max="100"
                   step="0.1"
                   className="tax-rate-input"
-                  aria-label="税率パーセンテージ"
+                  aria-label="Tax rate percentage"
                 />
                 <button
                   onClick={() => saveEdit(taxRate.id)}
                   className="tax-rate-button save-button"
-                  aria-label="保存"
+                  aria-label="Save"
                 >
-                  保存
+                  Save
                 </button>
                 <button
                   onClick={cancelEdit}
                   className="tax-rate-button cancel-button"
-                  aria-label="キャンセル"
+                  aria-label="Cancel"
                 >
-                  キャンセル
+                  Cancel
                 </button>
               </div>
             ) : (
@@ -164,17 +164,17 @@ export const TaxRateSettings: React.FC<TaxRateSettingsProps> = ({
                   <button
                     onClick={() => startEdit(taxRate)}
                     className="tax-rate-button edit-button"
-                    aria-label={`${taxRate.label}を編集`}
+                    aria-label={`Edit ${taxRate.label}`}
                   >
-                    編集
+                    Edit
                   </button>
                   <button
                     onClick={() => handleDelete(taxRate.id)}
                     className="tax-rate-button delete-button"
-                    aria-label={`${taxRate.label}を削除`}
+                    aria-label={`Delete ${taxRate.label}`}
                     disabled={taxRates.length <= 1}
                   >
-                    削除
+                    Delete
                   </button>
                 </div>
               </div>
@@ -185,33 +185,33 @@ export const TaxRateSettings: React.FC<TaxRateSettingsProps> = ({
 
       {/* Add new tax rate form */}
       <div className="tax-rate-add">
-        <h4>新しい税率を追加</h4>
+        <h4>Add New Tax Rate</h4>
         <div className="tax-rate-form">
           <input
             type="text"
             value={newLabel}
             onChange={(e) => setNewLabel(e.target.value)}
-            placeholder="ラベル（例：税 8%）"
+            placeholder="Label (e.g., Tax 8%)"
             className="tax-rate-input"
-            aria-label="新しい税率のラベル"
+            aria-label="New tax rate label"
           />
           <input
             type="number"
             value={newRate}
             onChange={(e) => setNewRate(e.target.value)}
-            placeholder="税率 %"
+            placeholder="Tax rate %"
             min="0"
             max="100"
             step="0.1"
             className="tax-rate-input"
-            aria-label="新しい税率のパーセンテージ"
+            aria-label="New tax rate percentage"
           />
           <button
             onClick={handleAdd}
             className="tax-rate-button add-button"
-            aria-label="税率を追加"
+            aria-label="Add tax rate"
           >
-            追加
+            Add
           </button>
         </div>
       </div>

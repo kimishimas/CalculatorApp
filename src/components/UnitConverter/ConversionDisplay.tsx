@@ -26,9 +26,9 @@ export const ConversionDisplay: React.FC<ConversionDisplayProps> = ({
   };
 
   return (
-    <div className="conversion-display" role="region" aria-label="変換入力と結果">
+    <div className="conversion-display" role="region" aria-label="Conversion input and result">
       <div className="conversion-input-section">
-        <label className="conversion-label" htmlFor="conversion-input">入力値</label>
+        <label className="conversion-label" htmlFor="conversion-input">Input Value</label>
         <input
           id="conversion-input"
           type="text"
@@ -36,7 +36,7 @@ export const ConversionDisplay: React.FC<ConversionDisplayProps> = ({
           value={value}
           onChange={handleInputChange}
           placeholder="0"
-          aria-label="変換する値を入力"
+          aria-label="Enter value to convert"
           aria-describedby={formula ? "conversion-formula" : undefined}
           style={{
             backgroundColor: theme.colors.display,
@@ -47,7 +47,7 @@ export const ConversionDisplay: React.FC<ConversionDisplayProps> = ({
       </div>
 
       <div className="conversion-result-section">
-        <label className="conversion-label" htmlFor="conversion-result">変換結果</label>
+        <label className="conversion-label" htmlFor="conversion-result">Conversion Result</label>
         <div
           id="conversion-result"
           className="conversion-result"
@@ -69,7 +69,7 @@ export const ConversionDisplay: React.FC<ConversionDisplayProps> = ({
           id="conversion-formula"
           className="conversion-formula"
           role="note"
-          aria-label="変換式"
+          aria-label="Conversion formula"
         >
           {formula}
         </div>

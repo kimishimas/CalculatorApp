@@ -11,88 +11,128 @@ export class CalculatorException extends Error {
   }
 }
 
-const MAX_SAFE_VALUE = Number.MAX_SAFE_INTEGER;
-const MIN_SAFE_VALUE = Number.MIN_SAFE_INTEGER;
+// Calculator limit constants
+export const MAX_DIGITS = 10; // Maximum display digits
+export const DECIMAL_PRECISION = 8; // Maximum decimal places
+const MAX_SAFE_VALUE = 9999999999; // Maximum value for 10 digits
 
 /**
- * 加算を実行
+ * Fix floating point precision errors
+ * Ensures 0.1 + 0.2 = 0.3
+ */
+export function fixFloatingPoint(value: number): number {
+  return Math.round(value * Math.pow(10, DECIMAL_PRECISION)) / Math.pow(10, DECIMAL_PRECISION);
+}
+
+/**
+ * Check if value is within display digit limit
+ */
+export function isWithinDisplayLimit(value: number): boolean {
+  const str = value.toString().replace('.', '').replace('-', '');
+  return str.length <= MAX_DIGITS;
+}
+
+/**
+ * Addition operation
  */
 export function add(a: number, b: number): number {
-  const result = a + b;
+  const result = fixFloatingPoint(a + b);
   
-  if (!isFinite(result) || result > MAX_SAFE_VALUE || result < MIN_SAFE_VALUE) {
-    throw new CalculatorException('OVERFLOW', 'エラー: 数値が大きすぎます');
+  if (!isFinite(result) || Math.abs(result) > MAX_SAFE_VALUE) {
+    throw new CalculatorException('OVERFLOW', 'Error: Number too large');
+  }
+  
+  if (!isWithinDisplayLimit(result)) {
+    throw new CalculatorException('OVERFLOW', 'Error: Digit overflow');
   }
   
   return result;
 }
 
 /**
- * 減算を実行
+ * Subtraction operation
  */
 export function subtract(a: number, b: number): number {
-  const result = a - b;
+  const result = fixFloatingPoint(a - b);
   
-  if (!isFinite(result) || result > MAX_SAFE_VALUE || result < MIN_SAFE_VALUE) {
-    throw new CalculatorException('OVERFLOW', 'エラー: 数値が大きすぎます');
+  if (!isFinite(result) || Math.abs(result) > MAX_SAFE_VALUE) {
+    throw new CalculatorException('OVERFLOW', 'Error: Number too large');
+  }
+  
+  if (!isWithinDisplayLimit(result)) {
+    throw new CalculatorException('OVERFLOW', 'Error: Digit overflow');
   }
   
   return result;
 }
 
 /**
- * 乗算を実行
+ * Multiplication operation
  */
 export function multiply(a: number, b: number): number {
-  const result = a * b;
+  const result = fixFloatingPoint(a * b);
   
-  if (!isFinite(result) || result > MAX_SAFE_VALUE || result < MIN_SAFE_VALUE) {
-    throw new CalculatorException('OVERFLOW', 'エラー: 数値が大きすぎます');
+  if (!isFinite(result) || Math.abs(result) > MAX_SAFE_VALUE) {
+    throw new CalculatorException('OVERFLOW', 'Error: Number too large');
+  }
+  
+  if (!isWithinDisplayLimit(result)) {
+    throw new CalculatorException('OVERFLOW', 'Error: Digit overflow');
   }
   
   return result;
 }
 
 /**
- * 除算を実行
+ * Division operation
  */
 export function divide(a: number, b: number): number {
   if (b === 0) {
-    throw new CalculatorException('DIVISION_BY_ZERO', 'エラー: 0で割れません');
+    throw new CalculatorException('DIVISION_BY_ZERO', 'Error: Cannot divide by zero');
   }
   
-  const result = a / b;
+  const result = fixFloatingPoint(a / b);
   
-  if (!isFinite(result) || result > MAX_SAFE_VALUE || result < MIN_SAFE_VALUE) {
-    throw new CalculatorException('OVERFLOW', 'エラー: 数値が大きすぎます');
+  if (!isFinite(result) || Math.abs(result) > MAX_SAFE_VALUE) {
+    throw new CalculatorException('OVERFLOW', 'Error: Number too large');
+  }
+  
+  if (!isWithinDisplayLimit(result)) {
+    throw new CalculatorException('OVERFLOW', 'Error: Digit overflow');
   }
   
   return result;
 }
 
 /**
- * 入力値の検証
+ * Validate input value
  */
 export function validateInput(value: string): boolean {
   if (value === '' || value === '-') {
-    return true; // 入力中の状態を許可
+    return true; // Allow input in progress
   }
   
   const num = parseFloat(value);
-  return !isNaN(num) && isFinite(num);
+  if (isNaN(num) || !isFinite(num)) {
+    return false;
+  }
+  
+  // Check digit count (excluding decimal point and minus sign)
+  const digits = value.replace('.', '').replace('-', '');
+  return digits.length <= MAX_DIGITS;
 }
 
 /**
- * 数値を表示用にフォーマット
+ * Format number for display
  */
-export function formatNumber(value: number, maxDecimals: number = 10): string {
+export function formatNumber(value: number): string {
   if (!isFinite(value)) {
-    return 'エラー';
+    return 'Error';
   }
   
-  // 小数点以下の桁数を制限
-  const rounded = Math.round(value * Math.pow(10, maxDecimals)) / Math.pow(10, maxDecimals);
+  // Fix floating point precision errors
+  const fixed = fixFloatingPoint(value);
   
-  // 不要な末尾のゼロを削除
-  return rounded.toString();
+  // Remove unnecessary trailing zeros
+  return fixed.toString();
 }

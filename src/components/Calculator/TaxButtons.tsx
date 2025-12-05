@@ -50,7 +50,7 @@ export const TaxButtons: React.FC<TaxButtonsProps> = ({
   const getAriaLabel = (taxRate: TaxRate): string => {
     const isActive = isTaxActive(taxRate.rate);
     if (isActive && currentTaxMode?.applied) {
-      return `${taxRate.label} 適用中`;
+      return `${taxRate.label} Applied`;
     }
     return taxRate.label;
   };

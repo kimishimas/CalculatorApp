@@ -10,18 +10,18 @@ export const ThemeSettings: React.FC = () => {
   const themeOptions: Array<{ type: ThemeType; name: string; description: string }> = [
     {
       type: 'normal',
-      name: '通常',
-      description: '標準的なフォントとカラースキーム'
+      name: 'Normal',
+      description: 'Standard font and color scheme'
     },
     {
       type: 'digital',
-      name: 'デジタル',
-      description: '7セグメントディスプレイ風のデザイン'
+      name: 'Digital',
+      description: '7-segment display style design'
     },
     {
       type: 'halloween',
-      name: 'ハロウィン',
-      description: 'ハロウィンをイメージした装飾的なデザイン'
+      name: 'Halloween',
+      description: 'Halloween-themed decorative design'
     }
   ];
 
@@ -38,9 +38,9 @@ export const ThemeSettings: React.FC = () => {
         '--border-color': theme.colors.secondary,
       } as React.CSSProperties}
     >
-      <h3 className="theme-settings-title">テーマ設定</h3>
+      <h3 className="theme-settings-title">Theme Settings</h3>
       <p className="theme-settings-description">
-        お好みのテーマを選択してください。選択したテーマは自動的に保存されます。
+        Select your preferred theme. Your selection will be saved automatically.
       </p>
 
       <div className="theme-options">
@@ -55,7 +55,7 @@ export const ThemeSettings: React.FC = () => {
               onClick={() => handleThemeChange(option.type)}
               role="button"
               tabIndex={0}
-              aria-label={`${option.name}テーマを選択`}
+              aria-label={`Select ${option.name} theme`}
               aria-pressed={isSelected}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -117,7 +117,7 @@ export const ThemeSettings: React.FC = () => {
               <div className="theme-info">
                 <h4 className="theme-name">
                   {option.name}
-                  {isSelected && <span className="selected-badge">✓ 選択中</span>}
+                  {isSelected && <span className="selected-badge">✓ Selected</span>}
                 </h4>
                 <p className="theme-description">{option.description}</p>
               </div>

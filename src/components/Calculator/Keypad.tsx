@@ -25,13 +25,13 @@ export const Keypad: React.FC<KeypadProps> = ({
   onBackspaceClick
 }) => {
   return (
-    <div className="calculator-keypad" role="group" aria-label="電卓キーパッド">
+    <div className="calculator-keypad" role="group" aria-label="Calculator keypad">
       {/* Row 1: Clear, Backspace, Divide */}
       <div className="keypad__row">
         <Button 
           variant="function" 
           onClick={onClearClick}
-          ariaLabel="クリア"
+          ariaLabel="Clear"
           className="keypad__button"
         >
           C
@@ -39,7 +39,7 @@ export const Keypad: React.FC<KeypadProps> = ({
         <Button 
           variant="function" 
           onClick={onBackspaceClick}
-          ariaLabel="バックスペース"
+          ariaLabel="Backspace"
           className="keypad__button"
         >
           ⌫
@@ -47,7 +47,7 @@ export const Keypad: React.FC<KeypadProps> = ({
         <Button 
           variant="operator" 
           onClick={() => onOperatorClick('divide')}
-          ariaLabel="割る"
+          ariaLabel="Divide"
           className="keypad__button"
         >
           ÷
@@ -83,7 +83,7 @@ export const Keypad: React.FC<KeypadProps> = ({
         <Button 
           variant="operator" 
           onClick={() => onOperatorClick('multiply')}
-          ariaLabel="掛ける"
+          ariaLabel="Multiply"
           className="keypad__button"
         >
           ×
@@ -119,7 +119,7 @@ export const Keypad: React.FC<KeypadProps> = ({
         <Button 
           variant="operator" 
           onClick={() => onOperatorClick('subtract')}
-          ariaLabel="引く"
+          ariaLabel="Subtract"
           className="keypad__button"
         >
           −
@@ -155,7 +155,7 @@ export const Keypad: React.FC<KeypadProps> = ({
         <Button 
           variant="operator" 
           onClick={() => onOperatorClick('add')}
-          ariaLabel="足す"
+          ariaLabel="Add"
           className="keypad__button"
         >
           +
@@ -175,7 +175,7 @@ export const Keypad: React.FC<KeypadProps> = ({
         <Button 
           variant="digit" 
           onClick={onDecimalClick}
-          ariaLabel="小数点"
+          ariaLabel="Decimal point"
           className="keypad__button"
         >
           .
@@ -183,7 +183,7 @@ export const Keypad: React.FC<KeypadProps> = ({
         <Button 
           variant="equals" 
           onClick={onEqualsClick}
-          ariaLabel="イコール"
+          ariaLabel="Equals"
           className="keypad__button"
         >
           =

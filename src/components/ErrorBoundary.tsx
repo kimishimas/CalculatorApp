@@ -80,10 +80,10 @@ export class ErrorBoundary extends Component<Props, State> {
             }}
           >
             <h1 style={{ fontSize: '2rem', marginBottom: '1rem', color: '#ff6b6b' }}>
-              ⚠️ エラーが発生しました
+              ⚠️ An Error Occurred
             </h1>
             <p style={{ fontSize: '1.125rem', marginBottom: '1.5rem', color: '#ccc' }}>
-              申し訳ございません。予期しないエラーが発生しました。
+              We're sorry. An unexpected error has occurred.
             </p>
             
             {this.state.error && (
@@ -98,7 +98,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 }}
               >
                 <summary style={{ fontWeight: 'bold', marginBottom: '0.5rem' }}>
-                  エラー詳細
+                  Error Details
                 </summary>
                 <pre
                   style={{
@@ -137,11 +137,11 @@ export class ErrorBoundary extends Component<Props, State> {
                 e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
-              アプリを再起動
+              Restart App
             </button>
 
             <p style={{ marginTop: '1rem', fontSize: '0.875rem', color: '#888' }}>
-              問題が解決しない場合は、ページを再読み込みしてください。
+              If the problem persists, please reload the page.
             </p>
           </div>
         </div>

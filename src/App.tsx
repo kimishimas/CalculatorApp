@@ -24,7 +24,7 @@ function AppContent() {
     setMode(newMode);
   }, []);
 
-  // キーボードショートカットを有効化
+  // Enable keyboard shortcuts
   useKeyboardShortcuts({
     mode,
     onModeChange: handleModeChange,
@@ -58,62 +58,62 @@ function AppContent() {
     >
       {/* Skip to main content link for screen readers */}
       <a href="#main-content" className="skip-to-main">
-        メインコンテンツへスキップ
+        Skip to main content
       </a>
 
       {/* Header */}
       <header className="app-header" role="banner">
-        <h1 className="app-title">電卓アプリ</h1>
+        <h1 className="app-title">Calculator App</h1>
         
-        <nav className="app-controls" aria-label="アプリケーションナビゲーション">
+        <nav className="app-controls" aria-label="Application navigation">
           {/* Mode Switcher */}
-          <div className="mode-switcher" role="group" aria-label="モード切り替え">
+          <div className="mode-switcher" role="group" aria-label="Mode switcher">
             <button
               className={`mode-button ${mode === 'calculator' ? 'active' : ''}`}
               onClick={() => handleModeChange('calculator')}
-              aria-label="電卓モード"
+              aria-label="Calculator mode"
               aria-pressed={mode === 'calculator'}
-              title="電卓モード"
+              title="Calculator mode"
             >
               🔢
             </button>
             <button
               className={`mode-button ${mode === 'clock' ? 'active' : ''}`}
               onClick={() => handleModeChange('clock')}
-              aria-label="時計モード"
+              aria-label="Clock mode"
               aria-pressed={mode === 'clock'}
-              title="時計モード"
+              title="Clock mode"
             >
               🕐
             </button>
             <button
               className={`mode-button ${mode === 'unitConverter' ? 'active' : ''}`}
               onClick={() => handleModeChange('unitConverter')}
-              aria-label="単位変換モード"
+              aria-label="Unit converter mode"
               aria-pressed={mode === 'unitConverter'}
-              title="単位変換モード"
+              title="Unit converter mode"
             >
               📏
             </button>
           </div>
 
           {/* Action Buttons */}
-          <div className="action-buttons" role="group" aria-label="アクション">
+          <div className="action-buttons" role="group" aria-label="Actions">
             <button
               className="action-button"
               onClick={handleOpenHistory}
-              aria-label="履歴を開く"
+              aria-label="Open history"
               aria-expanded={isHistoryOpen}
-              title="履歴"
+              title="History"
             >
               📋
             </button>
             <button
               className="action-button"
               onClick={handleOpenSettings}
-              aria-label="設定を開く"
+              aria-label="Open settings"
               aria-expanded={isSettingsOpen}
-              title="設定"
+              title="Settings"
             >
               ⚙️
             </button>
@@ -127,9 +127,9 @@ function AppContent() {
         className="app-main" 
         role="main"
         aria-label={
-          mode === 'calculator' ? '電卓' :
-          mode === 'clock' ? '時計' :
-          '単位変換'
+          mode === 'calculator' ? 'Calculator' :
+          mode === 'clock' ? 'Clock' :
+          'Unit converter'
         }
       >
         {mode === 'calculator' && <Calculator />}

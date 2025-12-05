@@ -48,7 +48,7 @@ export const useUnitConverter = (): UseUnitConverterReturn => {
       setFormula(conversionFormula);
     } catch (error) {
       console.error('Conversion error:', error);
-      setResult('エラー');
+      setResult('Error');
       setFormula('');
     }
   }, [value, fromUnit, toUnit, category]);

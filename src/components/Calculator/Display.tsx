@@ -25,7 +25,7 @@ export const Display: React.FC<DisplayProps> = React.memo(({
   // Format the display value with proper number formatting
   const formatValue = (val: string): string => {
     // If it's an error message, return as-is
-    if (val.includes('エラー') || val.includes('Error')) {
+    if (val.includes('Error')) {
       return val;
     }
 
@@ -60,9 +60,9 @@ export const Display: React.FC<DisplayProps> = React.memo(({
     if (!taxMode) return null;
     
     if (taxMode.applied) {
-      return `税込 ${taxMode.rate}%`;
+      return `Tax incl. ${taxMode.rate}%`;
     } else {
-      return `税抜 ${taxMode.rate}%`;
+      return `Tax excl. ${taxMode.rate}%`;
     }
   };
 
@@ -89,7 +89,7 @@ export const Display: React.FC<DisplayProps> = React.memo(({
         <div 
           className="display__value"
           role="textbox"
-          aria-label="計算結果"
+          aria-label="Calculation result"
           aria-readonly="true"
         >
           {renderValueWithCursor()}

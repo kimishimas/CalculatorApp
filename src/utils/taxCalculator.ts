@@ -1,59 +1,61 @@
+import { fixFloatingPoint } from './calculator';
+
 /**
- * 税込み金額を計算
- * @param amount 税抜き金額
- * @param taxRate 税率（パーセンテージ、例: 8, 10）
- * @returns 税込み金額
+ * Calculate amount with tax
+ * @param amount Amount before tax
+ * @param taxRate Tax rate (percentage, e.g., 8, 10)
+ * @returns Amount with tax
  */
 export function calculateWithTax(amount: number, taxRate: number): number {
   if (taxRate < 0) {
-    throw new Error('税率は0以上である必要があります');
+    throw new Error('Tax rate must be 0 or greater');
   }
   
   const taxMultiplier = 1 + (taxRate / 100);
-  return amount * taxMultiplier;
+  return fixFloatingPoint(amount * taxMultiplier);
 }
 
 /**
- * 税抜き金額を計算
- * @param amountWithTax 税込み金額
- * @param taxRate 税率（パーセンテージ、例: 8, 10）
- * @returns 税抜き金額
+ * Calculate amount without tax
+ * @param amountWithTax Amount with tax
+ * @param taxRate Tax rate (percentage, e.g., 8, 10)
+ * @returns Amount without tax
  */
 export function calculateWithoutTax(amountWithTax: number, taxRate: number): number {
   if (taxRate < 0) {
-    throw new Error('税率は0以上である必要があります');
+    throw new Error('Tax rate must be 0 or greater');
   }
   
   const taxMultiplier = 1 + (taxRate / 100);
-  return amountWithTax / taxMultiplier;
+  return fixFloatingPoint(amountWithTax / taxMultiplier);
 }
 
 /**
- * 税額を計算
- * @param amount 税抜き金額
- * @param taxRate 税率（パーセンテージ、例: 8, 10）
- * @returns 税額
+ * Calculate tax amount
+ * @param amount Amount before tax
+ * @param taxRate Tax rate (percentage, e.g., 8, 10)
+ * @returns Tax amount
  */
 export function calculateTaxAmount(amount: number, taxRate: number): number {
   if (taxRate < 0) {
-    throw new Error('税率は0以上である必要があります');
+    throw new Error('Tax rate must be 0 or greater');
   }
   
-  return amount * (taxRate / 100);
+  return fixFloatingPoint(amount * (taxRate / 100));
 }
 
 /**
- * 税込み金額から税額を逆算
- * @param amountWithTax 税込み金額
- * @param taxRate 税率（パーセンテージ、例: 8, 10）
- * @returns 税額
+ * Calculate tax amount from total
+ * @param amountWithTax Amount with tax
+ * @param taxRate Tax rate (percentage, e.g., 8, 10)
+ * @returns Tax amount
  */
 export function calculateTaxAmountFromTotal(amountWithTax: number, taxRate: number): number {
   if (taxRate < 0) {
-    throw new Error('税率は0以上である必要があります');
+    throw new Error('Tax rate must be 0 or greater');
   }
   
   const taxMultiplier = 1 + (taxRate / 100);
   const amountWithoutTax = amountWithTax / taxMultiplier;
-  return amountWithTax - amountWithoutTax;
+  return fixFloatingPoint(amountWithTax - amountWithoutTax);
 }

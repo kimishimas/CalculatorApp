@@ -49,7 +49,7 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="設定" className="settings-modal">
+    <Modal isOpen={isOpen} onClose={onClose} title="Settings" className="settings-modal">
       <div 
         className="settings-container"
         style={{
@@ -65,20 +65,20 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
           <button
             className={`settings-tab ${activeTab === 'tax' ? 'active' : ''}`}
             onClick={() => setActiveTab('tax')}
-            aria-label="税率設定タブ"
+            aria-label="Tax rate settings tab"
             aria-selected={activeTab === 'tax'}
             role="tab"
           >
-            税率設定
+            Tax Rates
           </button>
           <button
             className={`settings-tab ${activeTab === 'theme' ? 'active' : ''}`}
             onClick={() => setActiveTab('theme')}
-            aria-label="テーマ設定タブ"
+            aria-label="Theme settings tab"
             aria-selected={activeTab === 'theme'}
             role="tab"
           >
-            テーマ
+            Theme
           </button>
         </div>
 

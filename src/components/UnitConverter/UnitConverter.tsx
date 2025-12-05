@@ -24,13 +24,13 @@ export const UnitConverter: React.FC<UnitConverterProps> = ({ theme }) => {
     <div 
       className="unit-converter"
       role="region"
-      aria-label="単位変換ツール"
+      aria-label="Unit converter tool"
       style={{
         backgroundColor: theme.colors.background,
         color: theme.colors.buttonText
       }}
     >
-      <h2 className="unit-converter-title" id="unit-converter-heading">単位変換</h2>
+      <h2 className="unit-converter-title" id="unit-converter-heading">Unit Converter</h2>
       
       <CategorySelector
         selectedCategory={category}
@@ -42,7 +42,7 @@ export const UnitConverter: React.FC<UnitConverterProps> = ({ theme }) => {
           category={category}
           selectedUnit={fromUnit}
           onUnitChange={setFromUnit}
-          label="変換元"
+          label="From"
         />
 
         <div className="conversion-arrow">→</div>
@@ -51,7 +51,7 @@ export const UnitConverter: React.FC<UnitConverterProps> = ({ theme }) => {
           category={category}
           selectedUnit={toUnit}
           onUnitChange={setToUnit}
-          label="変換先"
+          label="To"
         />
       </div>
 

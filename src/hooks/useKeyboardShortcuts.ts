@@ -16,7 +16,7 @@ export function useKeyboardShortcuts({ mode, onModeChange }: UseKeyboardShortcut
     const handleKeyDown = (event: KeyboardEvent) => {
       const key = event.key;
       
-      // Tab キーでのモード切り替え
+      // Tab key for mode switching
       if (key === 'Tab') {
         event.preventDefault();
         
@@ -27,26 +27,26 @@ export function useKeyboardShortcuts({ mode, onModeChange }: UseKeyboardShortcut
         return;
       }
 
-      // 電卓モード以外では、電卓のキーボード操作を無効化
+      // Disable calculator keyboard operations outside calculator mode
       if (mode !== 'calculator') {
         return;
       }
 
-      // 数字キー (0-9)
+      // Number keys (0-9)
       if (/^[0-9]$/.test(key)) {
         event.preventDefault();
         calculator.inputDigit(key);
         return;
       }
 
-      // 小数点
+      // Decimal point
       if (key === '.' || key === ',') {
         event.preventDefault();
         calculator.inputDecimal();
         return;
       }
 
-      // 演算子キー
+      // Operator keys
       const operatorMap: Record<string, Operation> = {
         '+': 'add',
         '-': 'subtract',
@@ -62,28 +62,28 @@ export function useKeyboardShortcuts({ mode, onModeChange }: UseKeyboardShortcut
         return;
       }
 
-      // Enter または = で計算実行
+      // Enter or = to calculate
       if (key === 'Enter' || key === '=') {
         event.preventDefault();
         calculator.calculate();
         return;
       }
 
-      // Escape または C でクリア
+      // Escape or C to clear
       if (key === 'Escape' || key.toLowerCase() === 'c') {
         event.preventDefault();
         calculator.clear();
         return;
       }
 
-      // Backspace で1文字削除
+      // Backspace to delete one character
       if (key === 'Backspace') {
         event.preventDefault();
         calculator.backspace();
         return;
       }
 
-      // 矢印キーでカーソル移動
+      // Arrow keys for cursor movement
       if (key === 'ArrowLeft') {
         event.preventDefault();
         calculator.moveCursor('left');
@@ -97,10 +97,10 @@ export function useKeyboardShortcuts({ mode, onModeChange }: UseKeyboardShortcut
       }
     };
 
-    // グローバルキーボードイベントリスナーを追加
+    // Add global keyboard event listener
     window.addEventListener('keydown', handleKeyDown);
 
-    // クリーンアップ
+    // Cleanup
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };

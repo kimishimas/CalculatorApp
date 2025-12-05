@@ -33,7 +33,7 @@ export interface Theme {
 export interface TaxRate {
   id: string;
   label: string;
-  rate: number; // パーセンテージ（例: 8, 10）
+  rate: number; // Percentage (e.g., 8, 10)
 }
 
 // ============================================================================
@@ -162,39 +162,39 @@ export const STORAGE_KEYS = {
 } as const;
 
 // ============================================================================
-// Unit Definitions (長さと重さの単位定義)
+// Unit Definitions (Length and Weight Units)
 // ============================================================================
 
 export const lengthUnits: UnitCategoryDefinition = {
-  name: '長さ',
+  name: 'Length',
   baseUnit: 'm',
   units: {
     m: { 
-      name: 'メートル', 
+      name: 'Meter', 
       symbol: 'm', 
       toBase: (v) => v, 
       fromBase: (v) => v 
     },
     km: { 
-      name: 'キロメートル', 
+      name: 'Kilometer', 
       symbol: 'km', 
       toBase: (v) => v * 1000, 
       fromBase: (v) => v / 1000 
     },
     cm: { 
-      name: 'センチメートル', 
+      name: 'Centimeter', 
       symbol: 'cm', 
       toBase: (v) => v / 100, 
       fromBase: (v) => v * 100 
     },
     ft: { 
-      name: 'フィート', 
+      name: 'Foot', 
       symbol: 'ft', 
       toBase: (v) => v * 0.3048, 
       fromBase: (v) => v / 0.3048 
     },
     in: { 
-      name: 'インチ', 
+      name: 'Inch', 
       symbol: 'in', 
       toBase: (v) => v * 0.0254, 
       fromBase: (v) => v / 0.0254 
@@ -203,29 +203,29 @@ export const lengthUnits: UnitCategoryDefinition = {
 };
 
 export const weightUnits: UnitCategoryDefinition = {
-  name: '重さ',
+  name: 'Weight',
   baseUnit: 'kg',
   units: {
     kg: { 
-      name: 'キログラム', 
+      name: 'Kilogram', 
       symbol: 'kg', 
       toBase: (v) => v, 
       fromBase: (v) => v 
     },
     g: { 
-      name: 'グラム', 
+      name: 'Gram', 
       symbol: 'g', 
       toBase: (v) => v / 1000, 
       fromBase: (v) => v * 1000 
     },
     lb: { 
-      name: 'ポンド', 
+      name: 'Pound', 
       symbol: 'lb', 
       toBase: (v) => v * 0.453592, 
       fromBase: (v) => v / 0.453592 
     },
     oz: { 
-      name: 'オンス', 
+      name: 'Ounce', 
       symbol: 'oz', 
       toBase: (v) => v * 0.0283495, 
       fromBase: (v) => v / 0.0283495 
@@ -238,8 +238,8 @@ export const weightUnits: UnitCategoryDefinition = {
 // ============================================================================
 
 export const defaultTaxRates: TaxRate[] = [
-  { id: 'tax1', label: '税 8%', rate: 8 },
-  { id: 'tax2', label: '税 10%', rate: 10 }
+  { id: 'tax1', label: 'Tax 8%', rate: 8 },
+  { id: 'tax2', label: 'Tax 10%', rate: 10 }
 ];
 
 // ============================================================================

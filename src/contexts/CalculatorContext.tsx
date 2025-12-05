@@ -1,6 +1,6 @@
 import { createContext, useContext, useReducer, ReactNode, useCallback, useMemo } from 'react';
 import { CalculatorState, Operation } from '../types';
-import { add, subtract, multiply, divide, validateInput, CalculatorException } from '../utils/calculator';
+import { add, subtract, multiply, divide, validateInput, CalculatorException, MAX_DIGITS } from '../utils/calculator';
 import { calculateWithTax, calculateWithoutTax } from '../utils/taxCalculator';
 
 // ============================================================================
@@ -53,6 +53,12 @@ function calculatorReducer(state: CalculatorState, action: CalculatorAction): Ca
       
       const newDisplay = state.display === '0' ? digit : state.display + digit;
       
+      // Check digit limit (excluding decimal point and minus sign)
+      const digitCount = newDisplay.replace('.', '').replace('-', '').length;
+      if (digitCount > MAX_DIGITS) {
+        return state; // Reject input
+      }
+      
       return {
         ...state,
         display: newDisplay,
@@ -61,6 +67,7 @@ function calculatorReducer(state: CalculatorState, action: CalculatorAction): Ca
     }
 
     case 'INPUT_DECIMAL': {
+      // Reject input if decimal point already exists
       if (state.display.includes('.')) {
         return state;
       }
@@ -75,6 +82,12 @@ function calculatorReducer(state: CalculatorState, action: CalculatorAction): Ca
       }
       
       const newDisplay = state.display + '.';
+      
+      // Check digit limit
+      const digitCount = newDisplay.replace('.', '').replace('-', '').length;
+      if (digitCount > MAX_DIGITS) {
+        return state;
+      }
       
       return {
         ...state,
@@ -91,7 +104,7 @@ function calculatorReducer(state: CalculatorState, action: CalculatorAction): Ca
         return state;
       }
       
-      // 既に演算子が設定されている場合は、先に計算を実行
+      // If an operator is already set, execute calculation first
       if (state.operation !== null && !state.isNewInput) {
         try {
           let result: number;
@@ -228,9 +241,9 @@ function calculatorReducer(state: CalculatorState, action: CalculatorAction): Ca
         return state;
       }
       
-      // 税モードがすでに適用されている場合
+      // If tax mode is already applied
       if (state.taxMode && state.taxMode.applied && state.taxMode.rate === rate) {
-        // 税抜きに戻す
+        // Revert to amount without tax
         const withoutTax = calculateWithoutTax(currentValue, rate);
         
         return {
@@ -243,7 +256,7 @@ function calculatorReducer(state: CalculatorState, action: CalculatorAction): Ca
         };
       }
       
-      // 税込みを計算
+      // Calculate amount with tax
       const withTax = calculateWithTax(currentValue, rate);
       
       return {

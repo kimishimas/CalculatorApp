@@ -6,7 +6,7 @@ import {
 } from '../types';
 
 /**
- * カテゴリに応じた単位定義を取得
+ * Get unit definition for a category
  */
 export function getUnitCategory(category: UnitCategory): UnitCategoryDefinition {
   switch (category) {
@@ -15,17 +15,17 @@ export function getUnitCategory(category: UnitCategory): UnitCategoryDefinition 
     case 'weight':
       return weightUnits;
     default:
-      throw new Error(`未知のカテゴリ: ${category}`);
+      throw new Error(`Unknown category: ${category}`);
   }
 }
 
 /**
- * 単位変換を実行
- * @param value 変換元の値
- * @param fromUnit 変換元の単位
- * @param toUnit 変換先の単位
- * @param category 単位カテゴリ
- * @returns 変換後の値
+ * Perform unit conversion
+ * @param value Value to convert
+ * @param fromUnit Source unit
+ * @param toUnit Target unit
+ * @param category Unit category
+ * @returns Converted value
  */
 export function convert(
   value: number,
@@ -39,29 +39,29 @@ export function convert(
   const toUnitDef = categoryDef.units[toUnit];
   
   if (!fromUnitDef) {
-    throw new Error(`未知の単位: ${fromUnit}`);
+    throw new Error(`Unknown unit: ${fromUnit}`);
   }
   
   if (!toUnitDef) {
-    throw new Error(`未知の単位: ${toUnit}`);
+    throw new Error(`Unknown unit: ${toUnit}`);
   }
   
-  // 変換元の単位から基準単位に変換
+  // Convert from source unit to base unit
   const baseValue = fromUnitDef.toBase(value);
   
-  // 基準単位から変換先の単位に変換
+  // Convert from base unit to target unit
   const result = toUnitDef.fromBase(baseValue);
   
   return result;
 }
 
 /**
- * 変換式を生成（表示用）
- * @param value 変換元の値
- * @param fromUnit 変換元の単位
- * @param toUnit 変換先の単位
- * @param category 単位カテゴリ
- * @returns 変換式の文字列（例: "1 m = 3.28 ft"）
+ * Generate conversion formula for display
+ * @param value Source value
+ * @param fromUnit Source unit
+ * @param toUnit Target unit
+ * @param category Unit category
+ * @returns Conversion formula string (e.g., "1 m = 3.28 ft")
  */
 export function generateConversionFormula(
   value: number,
@@ -80,14 +80,14 @@ export function generateConversionFormula(
   
   const result = convert(value, fromUnit, toUnit, category);
   
-  // 結果を適切な桁数で丸める
+  // Round result to appropriate precision
   const roundedResult = Math.round(result * 100000) / 100000;
   
   return `${value} ${fromUnitDef.symbol} = ${roundedResult} ${toUnitDef.symbol}`;
 }
 
 /**
- * カテゴリ内の全単位のシンボルリストを取得
+ * Get list of all unit symbols in a category
  */
 export function getAvailableUnits(category: UnitCategory): string[] {
   const categoryDef = getUnitCategory(category);
@@ -95,7 +95,7 @@ export function getAvailableUnits(category: UnitCategory): string[] {
 }
 
 /**
- * 単位の表示名を取得
+ * Get display name for a unit
  */
 export function getUnitDisplayName(unit: string, category: UnitCategory): string {
   const categoryDef = getUnitCategory(category);

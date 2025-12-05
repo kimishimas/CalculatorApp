@@ -103,7 +103,7 @@ export const Modal: React.FC<ModalProps> = React.memo(({
           <button
             className="modal-close-button"
             onClick={onClose}
-            aria-label="閉じる"
+            aria-label="Close"
             style={closeButtonStyle}
           >
             ✕

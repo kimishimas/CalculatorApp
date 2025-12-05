@@ -12,24 +12,24 @@ export const CategorySelector: React.FC<CategorySelectorProps> = ({
   onCategoryChange
 }) => {
   return (
-    <div className="category-selector" role="group" aria-label="単位カテゴリ選択">
+    <div className="category-selector" role="group" aria-label="Unit category selection">
       <button
         className={`category-button ${selectedCategory === 'length' ? 'active' : ''}`}
         onClick={() => onCategoryChange('length')}
-        aria-label="長さの単位変換"
+        aria-label="Length unit conversion"
         aria-pressed={selectedCategory === 'length'}
         role="button"
       >
-        長さ
+        Length
       </button>
       <button
         className={`category-button ${selectedCategory === 'weight' ? 'active' : ''}`}
         onClick={() => onCategoryChange('weight')}
-        aria-label="重さの単位変換"
+        aria-label="Weight unit conversion"
         aria-pressed={selectedCategory === 'weight'}
         role="button"
       >
-        重さ
+        Weight
       </button>
     </div>
   );

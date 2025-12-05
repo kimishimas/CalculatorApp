@@ -63,7 +63,7 @@ export const Calculator: React.FC = React.memo(() => {
     <div 
       className="calculator"
       role="application"
-      aria-label="電卓"
+      aria-label="Calculator"
       style={calculatorStyle}
     >
       <div className="calculator__container">

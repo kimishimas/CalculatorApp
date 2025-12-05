@@ -51,11 +51,11 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = React.memo(({
   const getTypeLabel = (type: HistoryEntry['type']): string => {
     switch (type) {
       case 'calculation':
-        return '計算';
+        return 'Calculation';
       case 'tax':
-        return '税計算';
+        return 'Tax Calc';
       case 'conversion':
-        return '単位変換';
+        return 'Conversion';
       default:
         return '';
     }
@@ -83,7 +83,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = React.memo(({
    * Handles clearing all history
    */
   const handleClearAll = useCallback(() => {
-    if (window.confirm('すべての履歴を削除しますか？')) {
+    if (window.confirm('Delete all history?')) {
       clearHistory();
       onClearHistory();
     }
@@ -98,7 +98,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = React.memo(({
   } as React.CSSProperties), [theme.colors.background, theme.colors.buttonText, theme.colors.secondary, theme.colors.primary]);
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="計算履歴" className="history-panel-modal">
+    <Modal isOpen={isOpen} onClose={onClose} title="Calculation History" className="history-panel-modal">
       <div 
         className="history-panel"
         style={panelStyle}
@@ -106,15 +106,15 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = React.memo(({
         {/* Header with clear all button */}
         <div className="history-panel-header">
           <span className="history-count">
-            {history.length > 0 ? `${history.length}件の履歴` : '履歴なし'}
+            {history.length > 0 ? `${history.length} entries` : 'No history'}
           </span>
           {history.length > 0 && (
             <button
               className="history-clear-all-button"
               onClick={handleClearAll}
-              aria-label="すべての履歴を削除"
+              aria-label="Clear all history"
             >
-              すべて削除
+              Clear All
             </button>
           )}
         </div>
@@ -123,8 +123,8 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = React.memo(({
         <div className="history-entries">
           {history.length === 0 ? (
             <div className="history-empty">
-              <p>まだ履歴がありません</p>
-              <p className="history-empty-hint">計算を実行すると、ここに履歴が表示されます</p>
+              <p>No history yet</p>
+              <p className="history-empty-hint">Calculations will appear here when you perform them</p>
             </div>
           ) : (
             history.map((entry) => (
@@ -140,7 +140,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = React.memo(({
                     handleEntryClick(entry);
                   }
                 }}
-                aria-label={`履歴: ${entry.expression} = ${entry.result}`}
+                aria-label={`History: ${entry.expression} = ${entry.result}`}
               >
                 <div className="history-entry-content">
                   <div className="history-entry-header">
@@ -155,8 +155,8 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = React.memo(({
                 <button
                   className="history-entry-delete"
                   onClick={(e) => handleDeleteEntry(entry.id, e)}
-                  aria-label="この履歴を削除"
-                  title="削除"
+                  aria-label="Delete this entry"
+                  title="Delete"
                 >
                   🗑️
                 </button>
