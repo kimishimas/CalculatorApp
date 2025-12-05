@@ -1,7 +1,8 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState, useEffect } from 'react';
 import { Display } from './Display';
 import { Keypad } from './Keypad';
 import { TaxButtons } from './TaxButtons';
+import { DarknessOverlay } from './DarknessOverlay';
 import { useCalculator } from '../../contexts/CalculatorContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { Operation } from '../../types';
@@ -24,6 +25,32 @@ export const Calculator: React.FC = React.memo(() => {
     backspace,
     applyTax,
   } = useCalculator();
+
+  // Mouse position state for darkness effect
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
+  // Track mouse position when darkness effect is active
+  useEffect(() => {
+    if (!state.darknessEffect.isActive) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        setMousePosition({ x: e.touches[0].clientX, y: e.touches[0].clientY });
+      }
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('touchmove', handleTouchMove);
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('touchmove', handleTouchMove);
+    };
+  }, [state.darknessEffect.isActive]);
 
   // Memoized handler functions for child components to prevent unnecessary re-renders
   const handleDigitClick = useCallback((digit: string) => {
@@ -88,6 +115,11 @@ export const Calculator: React.FC = React.memo(() => {
           currentTaxMode={state.taxMode}
         />
       </div>
+
+      {/* Darkness overlay for Halloween theme */}
+      {state.darknessEffect.isActive && (
+        <DarknessOverlay mousePosition={mousePosition} />
+      )}
     </div>
   );
 });

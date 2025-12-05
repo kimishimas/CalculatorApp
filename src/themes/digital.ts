@@ -19,5 +19,8 @@ export const digitalTheme: Theme = {
     buttonHover: '0 0 10px #00ff41',
     buttonActive: '0 0 20px #00ff41, inset 0 0 10px #008f11',
     animations: 'glow 1.5s ease-in-out infinite alternate'
+  },
+  features: {
+    darknessEffect: false
   }
 };

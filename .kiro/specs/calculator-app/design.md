@@ -203,10 +203,16 @@ interface CalculatorState {
   isNewInput: boolean;
   cursorPosition: number;
   taxMode: TaxMode;
+  darknessEffect: DarknessEffectState;
 }
 
 type Operation = 'add' | 'subtract' | 'multiply' | 'divide';
 type TaxMode = { rate: number; applied: boolean } | null;
+
+interface DarknessEffectState {
+  isActive: boolean;
+  calculationCount: number; // 計算回数のカウンター
+}
 
 interface CalculatorActions {
   inputDigit: (digit: string) => void;
@@ -218,6 +224,7 @@ interface CalculatorActions {
   applyTax: (rate: number) => void;
   moveCursor: (direction: 'left' | 'right') => void;
   insertAtCursor: (value: string) => void;
+  clearDarknessEffect: () => void; // 暗闇エフェクトを解除
 }
 ```
 
@@ -264,6 +271,9 @@ interface Theme {
     buttonHover?: string;
     buttonActive?: string;
     animations?: string;
+  };
+  features?: {
+    darknessEffect?: boolean; // Halloween専用: 暗闇エフェクトの有効化
   };
 }
 ```
@@ -443,3 +453,126 @@ const STORAGE_KEYS = {
 - フォーカス表示の明確化
 - スクリーンリーダー対応
 - 十分なコントラスト比（WCAG AA準拠）
+
+### ハロウィンテーマ専用機能: 暗闇エフェクト
+
+#### 概要
+Halloweenテーマ選択時のみ、8回に1回の確率で計算結果表示時に「暗闇エフェクト」が発動します。画面全体が暗転し、マウスカーソル周辺のみがライトアップされて表示が見える演出です。
+
+#### 実装詳細
+
+##### 発動条件
+- Halloweenテーマが選択されている
+- 計算実行（=キーまたはイコールボタン）時
+- 計算回数カウンターが8の倍数の時（8回に1回）
+
+##### エフェクトの動作
+1. **暗転レイヤー**: 画面全体を覆う半透明の黒いオーバーレイ（z-index高め）
+2. **ライトアップ効果**: 
+   - マウスカーソル位置を中心とした円形のradial-gradient
+   - 中心から外側に向かって透明度が増加（中心: 完全透明、外側: 完全不透明）
+   - ライト半径: 約150px
+3. **マウス追従**: mousemoveイベントでカーソル位置を追跡し、ライト位置を更新
+4. **解除条件**: 
+   - 数字キー（0-9）入力
+   - 演算子キー（+, -, *, /）入力
+   - クリアボタン
+   - バックスペース
+
+##### CSS実装例
+```css
+.darkness-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(
+    circle at var(--mouse-x) var(--mouse-y),
+    transparent 0%,
+    transparent 100px,
+    rgba(0, 0, 0, 0.95) 150px
+  );
+  z-index: 9999;
+  pointer-events: none;
+  transition: opacity 0.3s ease-out;
+}
+```
+
+##### JavaScript実装例
+```typescript
+// CalculatorContext内
+const [darknessEffect, setDarknessEffect] = useState<DarknessEffectState>({
+  isActive: false,
+  calculationCount: 0
+});
+
+const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
+// 計算実行時
+const calculate = useCallback(() => {
+  // ... 計算ロジック ...
+  
+  const newCount = darknessEffect.calculationCount + 1;
+  const shouldActivate = theme.name === 'halloween' && 
+                         theme.features?.darknessEffect && 
+                         newCount % 8 === 0;
+  
+  setDarknessEffect({
+    isActive: shouldActivate,
+    calculationCount: newCount
+  });
+}, [darknessEffect, theme]);
+
+// マウス位置追跡
+useEffect(() => {
+  if (!darknessEffect.isActive) return;
+  
+  const handleMouseMove = (e: MouseEvent) => {
+    setMousePosition({ x: e.clientX, y: e.clientY });
+  };
+  
+  window.addEventListener('mousemove', handleMouseMove);
+  return () => window.removeEventListener('mousemove', handleMouseMove);
+}, [darknessEffect.isActive]);
+
+// エフェクト解除
+const clearDarknessEffect = useCallback(() => {
+  setDarknessEffect(prev => ({ ...prev, isActive: false }));
+}, []);
+
+// 数字・演算子入力時に自動解除
+const inputDigit = useCallback((digit: string) => {
+  if (darknessEffect.isActive) {
+    clearDarknessEffect();
+  }
+  // ... 通常の入力処理 ...
+}, [darknessEffect.isActive, clearDarknessEffect]);
+```
+
+##### コンポーネント構造
+```typescript
+// Calculator.tsx
+{darknessEffect.isActive && (
+  <div 
+    className="darkness-overlay"
+    style={{
+      '--mouse-x': `${mousePosition.x}px`,
+      '--mouse-y': `${mousePosition.y}px`
+    } as React.CSSProperties}
+  />
+)}
+```
+
+#### UX考慮事項
+- エフェクト発動時もキーボード操作は可能（視覚効果のみ）
+- アクセシビリティ: スクリーンリーダーには影響なし
+- モバイル対応: タッチ位置でライトアップ（touchmoveイベント）
+- パフォーマンス: CSS transformとrequestAnimationFrameで最適化
+
+#### テスト項目
+- 8回に1回の発動確率の検証
+- Halloweenテーマ以外では発動しないことの確認
+- マウス追従の滑らかさ
+- キー入力による解除の動作確認
+- モバイルデバイスでのタッチ対応

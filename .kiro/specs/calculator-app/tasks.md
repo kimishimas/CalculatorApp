@@ -241,8 +241,74 @@
   - 十分なコントラスト比を確保
   - _要件: 8.1, 8.2_
 
-- [x] 18. 最終統合とポリッシュ
+- [x] 18. ハロウィンテーマ専用: 暗闇エフェクトの実装
 
+
+
+
+
+  - [x] 18.1 CalculatorContext に暗闇エフェクト状態を追加
+
+
+
+    - DarknessEffectState 型を追加（isActive、calculationCount）
+    - 計算回数カウンターを実装
+    - 8回に1回の発動ロジックを実装（calculationCount % 8 === 0）
+    - Halloweenテーマ選択時のみ発動する条件分岐を実装
+    - clearDarknessEffect アクションを実装
+    - _要件: 3.7.1, 3.7.6_
+
+  - [x] 18.2 マウス位置追跡の実装
+
+
+
+    - マウス位置の状態管理（mousePosition: { x, y }）を追加
+    - mousemove イベントリスナーを実装
+    - touchmove イベントリスナーを実装（モバイル対応）
+    - エフェクト発動時のみイベントリスナーを登録
+    - _要件: 3.7.3, 3.7.4_
+
+  - [x] 18.3 暗闇オーバーレイコンポーネントの作成
+
+
+
+    - DarknessOverlay.tsx を作成
+    - radial-gradient を使用した暗転レイヤーを実装
+    - CSS カスタムプロパティ（--mouse-x、--mouse-y）でマウス位置を反映
+    - ライト半径150pxの円形グラデーションを実装
+    - z-index 9999 で最前面に配置
+    - pointer-events: none で操作を妨げない設定
+    - _要件: 3.7.2, 3.7.3_
+
+  - [x] 18.4 Calculator コンポーネントへの統合
+
+
+
+    - darknessEffect.isActive 時に DarknessOverlay を表示
+    - マウス位置をプロップスとして渡す
+    - 数字・演算子入力時に clearDarknessEffect を呼び出す
+    - キーボード入力でもエフェクトが解除されることを確認
+    - _要件: 3.7.5_
+
+  - [x] 18.5 Halloween テーマ定義の更新
+
+
+
+    - themes/halloween.ts に features.darknessEffect: true を追加
+    - 他のテーマ（digital、normal）には darknessEffect: false を設定
+    - _要件: 3.7.6_
+
+  - [x] 18.6 暗闇エフェクトのスタイリング
+
+
+
+    - DarknessOverlay.css を作成
+    - フェードイン/フェードアウトのトランジションを実装
+    - モバイルでの表示最適化
+    - パフォーマンス最適化（will-change、transform）
+    - _要件: 3.7.2, 3.7.3, 3.7.4_
+
+- [x] 19. 最終統合とポリッシュ
 
   - すべてのコンポーネントを統合
   - エラーハンドリングの最終確認

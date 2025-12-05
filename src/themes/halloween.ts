@@ -19,5 +19,8 @@ export const halloweenTheme: Theme = {
     buttonHover: '0 0 15px #ff8833, 0 0 30px #ff8833',
     buttonActive: '0 0 25px #ff8833, inset 0 0 15px #ff6600',
     animations: 'flicker 2s ease-in-out infinite'
+  },
+  features: {
+    darknessEffect: true
   }
 };

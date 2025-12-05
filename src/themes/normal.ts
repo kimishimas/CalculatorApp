@@ -19,5 +19,8 @@ export const normalTheme: Theme = {
     buttonHover: '0 2px 8px rgba(0, 0, 0, 0.15)',
     buttonActive: 'inset 0 2px 4px rgba(0, 0, 0, 0.2)',
     animations: 'none'
+  },
+  features: {
+    darknessEffect: false
   }
 };

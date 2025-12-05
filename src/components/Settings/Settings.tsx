@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Modal } from '../common/Modal';
 import { TaxRateSettings } from './TaxRateSettings';
 import { ThemeSettings } from './ThemeSettings';
+import { EffectsSettings } from './EffectsSettings';
 import { TaxRate, defaultTaxRates } from '../../types';
 import { useTheme } from '../../contexts/ThemeContext';
 import { getItem, setItem, STORAGE_KEYS } from '../../utils/storage';
@@ -12,7 +13,7 @@ export interface SettingsProps {
   onClose: () => void;
 }
 
-type TabType = 'tax' | 'theme';
+type TabType = 'tax' | 'theme' | 'effects';
 
 export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
   const { theme } = useTheme();
@@ -80,6 +81,15 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
           >
             Theme
           </button>
+          <button
+            className={`settings-tab ${activeTab === 'effects' ? 'active' : ''}`}
+            onClick={() => setActiveTab('effects')}
+            aria-label="Effects settings tab"
+            aria-selected={activeTab === 'effects'}
+            role="tab"
+          >
+            Effects
+          </button>
         </div>
 
         {/* Tab content */}
@@ -93,6 +103,7 @@ export const Settings: React.FC<SettingsProps> = ({ isOpen, onClose }) => {
             />
           )}
           {activeTab === 'theme' && <ThemeSettings />}
+          {activeTab === 'effects' && <EffectsSettings />}
         </div>
       </div>
     </Modal>

@@ -1,0 +1,86 @@
+/* ============================================================================
+   Darkness Overlay Component Styles
+   Halloween theme exclusive feature
+   ============================================================================ */
+
+.darkness-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(
+    circle 150px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    transparent 0%,
+    transparent 100px,
+    rgba(0, 0, 0, 0.95) 150px
+  );
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.3s ease-out;
+  will-change: transform;
+  animation: fadeIn 0.3s ease-out;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fade out animation (when removed) */
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Mobile optimization - smaller spotlight radius */
+@media (max-width: 768px) {
+  .darkness-overlay {
+    background: radial-gradient(
+      circle 120px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      transparent 0%,
+      transparent 80px,
+      rgba(0, 0, 0, 0.95) 120px
+    );
+  }
+}
+
+/* Tablet optimization */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .darkness-overlay {
+    background: radial-gradient(
+      circle 135px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      transparent 0%,
+      transparent 90px,
+      rgba(0, 0, 0, 0.95) 135px
+    );
+  }
+}
+
+/* Performance optimization for smooth animation */
+.darkness-overlay {
+  /* Use GPU acceleration */
+  transform: translate3d(0, 0, 0);
+  /* Optimize rendering */
+  contain: layout style paint;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .darkness-overlay {
+    animation: none;
+    transition: none;
+  }
+}

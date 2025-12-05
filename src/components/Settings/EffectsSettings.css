@@ -1,0 +1,176 @@
+/* ============================================================================
+   Effects Settings Component Styles
+   ============================================================================ */
+
+.effects-settings {
+  padding: 1rem;
+}
+
+.effects-settings-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--text-color, #333);
+}
+
+.effects-settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Effect Item */
+.effect-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: 0.5rem;
+  gap: 1.5rem;
+  transition: all 0.2s ease;
+}
+
+.effect-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--primary-color, rgba(255, 255, 255, 0.2));
+}
+
+.effect-info {
+  flex: 1;
+}
+
+.effect-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-color, #333);
+}
+
+.effect-description {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-color, #666);
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* Toggle Button */
+.effect-toggle {
+  position: relative;
+  width: 80px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid var(--border-color, rgba(255, 255, 255, 0.2));
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  overflow: hidden;
+}
+
+.effect-toggle:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.effect-toggle:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--primary-color, rgba(255, 255, 255, 0.3));
+}
+
+.effect-toggle:focus-visible {
+  outline: 3px solid var(--primary-color, #4a9eff);
+  outline-offset: 2px;
+}
+
+.effect-toggle.active {
+  background: var(--primary-color, #4a9eff);
+  border-color: var(--primary-color, #4a9eff);
+}
+
+.toggle-slider {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 28px;
+  height: 28px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.effect-toggle.active .toggle-slider {
+  transform: translateX(40px);
+}
+
+.toggle-label {
+  position: relative;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  z-index: 1;
+  transition: opacity 0.2s ease;
+}
+
+.effect-toggle:not(.active) .toggle-label {
+  margin-left: auto;
+}
+
+.effect-toggle.active .toggle-label {
+  margin-right: auto;
+}
+
+/* Effect Hint */
+.effect-hint {
+  padding: 1rem;
+  background: rgba(74, 158, 255, 0.1);
+  border-left: 3px solid var(--primary-color, #4a9eff);
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-color, #333);
+}
+
+/* Responsive Design */
+
+/* Mobile (max 480px) */
+@media (max-width: 480px) {
+  .effects-settings {
+    padding: 0.75rem;
+  }
+
+  .effects-settings-title {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+  }
+
+  .effect-item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .effect-toggle {
+    align-self: flex-end;
+  }
+
+  .effect-name {
+    font-size: 1rem;
+  }
+
+  .effect-description {
+    font-size: 0.8125rem;
+  }
+
+  .effect-hint {
+    padding: 0.75rem;
+    font-size: 0.8125rem;
+  }
+}

@@ -24,6 +24,9 @@ export interface Theme {
     buttonActive?: string;
     animations?: string;
   };
+  features?: {
+    darknessEffect?: boolean;
+  };
 }
 
 // ============================================================================
@@ -47,6 +50,11 @@ export interface TaxMode {
   applied: boolean;
 }
 
+export interface DarknessEffectState {
+  isActive: boolean;
+  calculationCount: number;
+}
+
 export interface CalculatorState {
   display: string;
   currentValue: number;
@@ -55,6 +63,7 @@ export interface CalculatorState {
   isNewInput: boolean;
   cursorPosition: number;
   taxMode: TaxMode | null;
+  darknessEffect: DarknessEffectState;
 }
 
 export interface CalculatorActions {

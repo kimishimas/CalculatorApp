@@ -157,11 +157,11 @@ function AppContent() {
 function App() {
   return (
     <ThemeProvider>
-      <CalculatorProvider>
-        <HistoryProvider>
+      <HistoryProvider>
+        <CalculatorProvider>
           <AppContent />
-        </HistoryProvider>
-      </CalculatorProvider>
+        </CalculatorProvider>
+      </HistoryProvider>
     </ThemeProvider>
   );
 }
